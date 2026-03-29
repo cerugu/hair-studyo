@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIYA Studio — Kadıköy Kuaför & Güzellik Salonu</title>
+  <meta name="description" content="Kadıköy'ün kalbinde premium kuaför ve güzellik salonu. Saç kesimi, renk tasarımı, bakım ve gelin paketi hizmetleri." />
+  <meta property="og:title" content="MIYA Studio — Kadıköy Kuaför" />
+  <meta property="og:description" content="Kadıköy'ün kalbinde premium kuaför ve güzellik salonu." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✂</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&family=Cormorant:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────────── */
+    :root {
+      --white:       #ffffff;
+      --off-white:   #f8f6f3;
+      --light-gray:  #f0ede8;
+      --mid-gray:    #e0dbd4;
+      --border:      #d8d2cb;
+      --text-dark:   #0a0a0a;
+      --text-mid:    #4a4540;
+      --text-light:  #8a8178;
+      --accent:      #1a1a1a;
+      --gold:        #c9a96e;
+
+      --font-sans:   'Montserrat', sans-serif;
+      --font-serif:  'Cormorant', Georgia, serif;
+
+      --nav-h:       80px;
+      --ease:        cubic-bezier(0.4, 0, 0.2, 1);
+      --ease-out:    cubic-bezier(0.0, 0, 0.2, 1);
+    }
+
+    /* ─── RESET ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--text-dark);
+      background: var(--white);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    button { font-family: inherit; border: none; background: none; cursor: pointer; }
+
+    /* ─── SCROLLBAR ──────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: var(--off-white); }
+    ::-webkit-scrollbar-thumb { background: var(--border); }
+
+    /* ─── NAVIGATION ─────────────────────────────────────── */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      transition: background 350ms var(--ease), box-shadow 350ms var(--ease);
+    }
+    .nav.scrolled {
+      background: rgba(255,255,255,0.97);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .nav-inner {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 40px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+    }
+    @media (max-width: 1023px) {
+      .nav-inner { grid-template-columns: 1fr auto 1fr; padding: 0 20px; }
+    }
+
+    /* Left links */
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    @media (max-width: 1023px) { .nav-left { display: none; } }
+    .nav-left a, .nav-right a {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--white);
+      transition: color 200ms, opacity 200ms;
+      position: relative;
+    }
+    .nav-left a::after, .nav-right a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0; right: 0;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 280ms var(--ease);
+    }
+    .nav-left a:hover::after, .nav-right a:hover::after { transform: scaleX(1); }
+    .nav.scrolled .nav-left a,
+    .nav.scrolled .nav-right a { color: var(--text-dark); }
+
+    /* Logo (center) */
+    .nav-logo {
+      text-align: center;
+      text-decoration: none;
+    }
+    .nav-logo-text {
+      font-family: var(--font-sans);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--white);
+      transition: color 350ms var(--ease);
+      display: block;
+    }
+    .nav-logo-sub {
+      font-family: var(--font-serif);
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      transition: color 350ms var(--ease);
+      display: block;
+      margin-top: 2px;
+    }
+    .nav.scrolled .nav-logo-text { color: var(--text-dark); }
+    .nav.scrolled .nav-logo-sub { color: var(--text-light); }
+
+    /* Right links */
+    .nav-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 32px;
+    }
+    @media (max-width: 1023px) { .nav-right .nav-text-links { display: none; } }
+
+    .nav-icons {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .nav-icon-btn {
+      color: var(--white);
+      width: 36px; height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 350ms var(--ease), transform 200ms;
+    }
+    .nav-icon-btn:hover { transform: scale(1.1); }
+    .nav.scrolled .nav-icon-btn { color: var(--text-dark); }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 4px;
+    }
+    @media (max-width: 1023px) { .hamburger { display: flex; } }
+    .hamburger span {
+      display: block;
+      width: 22px; height: 1.5px;
+      background: var(--white);
+      transition: transform 300ms var(--ease), opacity 200ms, background 350ms var(--ease);
+    }
+    .nav.scrolled .hamburger span { background: var(--text-dark); }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* Mobile overlay */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      background: var(--text-dark);
+      z-index: 199;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 400ms var(--ease);
+    }
+    .mobile-menu.open { opacity: 1; pointer-events: all; }
+    .mobile-menu a {
+      font-size: 28px;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--white);
+      transition: color 200ms;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-menu .m-cta {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-dark);
+      background: var(--white);
+      padding: 14px 40px;
+      margin-top: 12px;
+    }
+
+    /* ─── HERO SLIDER ────────────────────────────────────── */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100svh;
+      min-height: 500px;
+      overflow: hidden;
+      background: var(--text-dark);
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1200ms var(--ease);
+    }
+    .slide.active { opacity: 1; }
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transform: scale(1.06);
+      transition: transform 6000ms linear;
+    }
+    .slide.active img { transform: scale(1); }
+
+    /* Overlay */
+    .slide::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.1) 40%, rgba(0,0,0,0.35) 100%);
+    }
+
+    /* Slide content */
+    .slide-content {
+      position: absolute;
+      bottom: 14%;
+      left: 7%;
+      z-index: 2;
+    }
+    @media (max-width: 767px) {
+      .slide-content { bottom: 12%; left: 24px; right: 24px; }
+    }
+    .slide-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 16px;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 700ms 300ms var(--ease-out), transform 700ms 300ms var(--ease-out);
+    }
+    .slide.active .slide-label { opacity: 1; transform: translateY(0); }
+
+    .slide-heading {
+      font-family: var(--font-sans);
+      font-size: clamp(52px, 8vw, 110px);
+      font-weight: 800;
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 800ms 100ms var(--ease-out), transform 800ms 100ms var(--ease-out);
+    }
+    .slide.active .slide-heading { opacity: 1; transform: translateY(0); }
+
+    .slide-sub {
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      color: rgba(255,255,255,0.75);
+      margin-top: 20px;
+      max-width: 340px;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 700ms 500ms var(--ease-out), transform 700ms 500ms var(--ease-out);
+    }
+    .slide.active .slide-sub { opacity: 1; transform: translateY(0); }
+
+    .slide-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 28px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.5);
+      padding: 14px 32px;
+      transition: background 250ms, border-color 250ms, color 250ms, transform 150ms;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 700ms 650ms var(--ease-out),
+                  transform 700ms 650ms var(--ease-out),
+                  background 250ms,
+                  border-color 250ms;
+    }
+    .slide.active .slide-cta { opacity: 1; transform: translateY(0); }
+    .slide-cta:hover {
+      background: var(--white);
+      color: var(--text-dark);
+      border-color: var(--white);
+    }
+
+    /* Slider nav — arrows */
+    .slider-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      width: 48px; height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.7);
+      border: 1px solid rgba(255,255,255,0.25);
+      transition: color 200ms, border-color 200ms, background 200ms, transform 200ms;
+    }
+    .slider-arrow:hover {
+      color: var(--white);
+      border-color: var(--white);
+      background: rgba(255,255,255,0.1);
+    }
+    .slider-arrow:active { transform: translateY(-50%) scale(0.95); }
+    .slider-prev { left: 24px; }
+    .slider-next { right: 24px; }
+    @media (max-width: 767px) {
+      .slider-arrow { width: 38px; height: 38px; }
+      .slider-prev { left: 12px; }
+      .slider-next { right: 12px; }
+    }
+
+    /* Slider bullets */
+    .slider-bullets {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 10;
+    }
+    .bullet {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.4);
+      transition: background 300ms, transform 300ms;
+      cursor: pointer;
+    }
+    .bullet.active {
+      background: var(--white);
+      transform: scale(1.4);
+    }
+
+    /* Slide counter */
+    .slider-counter {
+      position: absolute;
+      bottom: 28px;
+      right: 40px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      color: rgba(255,255,255,0.55);
+      z-index: 10;
+    }
+    @media (max-width: 767px) { .slider-counter { display: none; } }
+
+    /* ─── RESERVATION BANNER ──────────────────────────────── */
+    .res-banner {
+      background: var(--text-dark);
+      color: var(--white);
+      padding: 22px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 767px) { .res-banner { padding: 20px 20px; justify-content: center; text-align: center; } }
+    .res-banner-text {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 300;
+      font-style: italic;
+      letter-spacing: 0.02em;
+    }
+    .res-banner-cta {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-dark);
+      background: var(--white);
+      padding: 13px 32px;
+      white-space: nowrap;
+      transition: background 200ms, color 200ms, transform 150ms;
+    }
+    .res-banner-cta:hover {
+      background: var(--gold);
+      transform: translateY(-1px);
+    }
+    .res-banner-cta:active { transform: scale(0.98); }
+
+    /* ─── BRAND STATEMENT ────────────────────────────────── */
+    .brand-statement {
+      background: var(--white);
+      padding: 96px 40px;
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    @media (max-width: 767px) { .brand-statement { padding: 64px 24px; } }
+    .bs-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+    .bs-label::before, .bs-label::after {
+      content: '';
+      flex: 1;
+      max-width: 60px;
+      height: 1px;
+      background: var(--border);
+    }
+    .bs-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+      color: var(--text-dark);
+      margin-bottom: 24px;
+    }
+    .bs-text {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--text-mid);
+      line-height: 1.85;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* ─── BRAND LOGOS ────────────────────────────────────── */
+    .brands-section {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 36px 40px;
+      overflow: hidden;
+    }
+    .brands-track {
+      display: flex;
+      align-items: center;
+      gap: 64px;
+      animation: brands-scroll 18s linear infinite;
+      width: max-content;
+    }
+    @keyframes brands-scroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .brand-logo-item {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      white-space: nowrap;
+      opacity: 0.6;
+      transition: opacity 200ms;
+    }
+    .brand-logo-item:hover { opacity: 1; }
+
+    /* ─── SERVICES ───────────────────────────────────────── */
+    .services-section {
+      background: var(--off-white);
+      padding: 96px 40px;
+    }
+    @media (max-width: 767px) { .services-section { padding: 64px 20px; } }
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .section-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+    .section-label::before, .section-label::after {
+      content: '';
+      width: 40px; height: 1px;
+      background: var(--border);
+    }
+    .section-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--text-dark);
+      letter-spacing: 0.01em;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    @media (max-width: 767px) { .services-grid { grid-template-columns: 1fr; } }
+    @media (min-width: 768px) and (max-width: 1023px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .service-card {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      background: var(--mid-gray);
+    }
+    @media (max-width: 767px) { .service-card { aspect-ratio: 4/3; } }
+    .service-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 600ms var(--ease);
+    }
+    .service-card:hover img { transform: scale(1.05); }
+    .service-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 55%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 32px 28px;
+    }
+    .service-card-num {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 8px;
+    }
+    .service-card-name {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+    .service-card-desc {
+      font-size: 12px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.6;
+      max-width: 240px;
+    }
+    .service-card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--white);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 300ms, transform 300ms;
+    }
+    .service-card:hover .service-card-link { opacity: 1; transform: translateY(0); }
+
+    /* ─── DISCOVER CTA ───────────────────────────────────── */
+    .discover-section {
+      position: relative;
+      height: 440px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    @media (max-width: 767px) { .discover-section { height: 320px; } }
+    .discover-bg {
+      position: absolute;
+      inset: 0;
+    }
+    .discover-bg img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .discover-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.52);
+    }
+    .discover-content {
+      position: relative;
+      z-index: 1;
+      padding: 0 24px;
+    }
+    .discover-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 20px;
+    }
+    .discover-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 32px;
+    }
+    .discover-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-dark);
+      background: var(--white);
+      padding: 15px 40px;
+      transition: background 200ms, color 200ms, transform 150ms;
+    }
+    .discover-cta:hover {
+      background: var(--gold);
+      transform: translateY(-2px);
+    }
+    .discover-cta:active { transform: scale(0.98); }
+
+    /* ─── GALLERY ────────────────────────────────────────── */
+    .gallery-section {
+      background: var(--white);
+      padding: 96px 40px;
+    }
+    @media (max-width: 767px) { .gallery-section { padding: 64px 20px; } }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 280px);
+      gap: 3px;
+      max-width: 1200px;
+      margin: 48px auto 0;
+    }
+    @media (max-width: 1023px) {
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(3, 220px);
+      }
+    }
+    @media (max-width: 767px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+      }
+    }
+    .gallery-item {
+      overflow: hidden;
+      position: relative;
+      background: var(--light-gray);
+    }
+    .gallery-item:nth-child(1) { grid-column: span 2; }
+    @media (max-width: 767px) {
+      .gallery-item:nth-child(1) { grid-column: span 1; }
+    }
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 600ms var(--ease), filter 500ms;
+      filter: brightness(0.92) saturate(0.9);
+    }
+    .gallery-item:hover img {
+      transform: scale(1.06);
+      filter: brightness(1) saturate(1);
+    }
+
+    /* ─── HOW IT WORKS ───────────────────────────────────── */
+    .process-section {
+      background: var(--text-dark);
+      color: var(--white);
+      padding: 96px 40px;
+    }
+    @media (max-width: 767px) { .process-section { padding: 64px 20px; } }
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      max-width: 1000px;
+      margin: 64px auto 0;
+      background: rgba(255,255,255,0.08);
+    }
+    @media (max-width: 767px) { .process-grid { grid-template-columns: 1fr; } }
+    .process-item {
+      padding: 48px 40px;
+      background: var(--text-dark);
+      text-align: center;
+      transition: background 300ms;
+    }
+    .process-item:hover { background: #141414; }
+    .process-num {
+      font-family: var(--font-serif);
+      font-size: 48px;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+    .process-title {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .process-desc {
+      font-size: 13px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.75;
+    }
+
+    /* ─── TESTIMONIALS ───────────────────────────────────── */
+    .testimonials-section {
+      background: var(--off-white);
+      padding: 96px 40px;
+    }
+    @media (max-width: 767px) { .testimonials-section { padding: 64px 20px; } }
+    .testimonials-wrap {
+      max-width: 860px;
+      margin: 60px auto 0;
+      position: relative;
+    }
+    .t-slide {
+      display: none;
+      text-align: center;
+      animation: t-fade 600ms var(--ease-out);
+    }
+    @keyframes t-fade {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .t-slide.active { display: block; }
+    .t-quote-mark {
+      font-family: var(--font-serif);
+      font-size: 72px;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 0.5;
+      margin-bottom: 28px;
+      display: block;
+    }
+    .t-text {
+      font-family: var(--font-serif);
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--text-dark);
+      line-height: 1.55;
+      margin-bottom: 32px;
+    }
+    .t-author-img {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 14px;
+      border: 2px solid var(--border);
+    }
+    .t-author-name {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-dark);
+    }
+    .t-author-role {
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+    .t-nav {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 40px;
+    }
+    .t-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--border);
+      cursor: pointer;
+      transition: background 250ms, transform 250ms;
+    }
+    .t-dot.active { background: var(--text-dark); transform: scale(1.3); }
+
+    /* ─── PRICE LIST ─────────────────────────────────────── */
+    .price-section {
+      background: var(--white);
+      padding: 96px 40px;
+    }
+    @media (max-width: 767px) { .price-section { padding: 64px 20px; } }
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 48px 80px;
+      max-width: 900px;
+      margin: 56px auto 0;
+    }
+    @media (max-width: 767px) { .price-grid { grid-template-columns: 1fr; gap: 32px; } }
+    .price-col-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--text-dark);
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .price-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--light-gray);
+    }
+    .price-item:last-child { border-bottom: none; }
+    .price-name {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-mid);
+    }
+    .price-dots {
+      flex: 1;
+      height: 1px;
+      background: repeating-linear-gradient(to right, var(--border) 0, var(--border) 3px, transparent 3px, transparent 7px);
+      margin: 0 6px;
+      align-self: center;
+    }
+    .price-val {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-dark);
+      white-space: nowrap;
+    }
+
+    /* ─── FAQ ────────────────────────────────────────────── */
+    .faq-section {
+      background: var(--off-white);
+      padding: 96px 40px;
+    }
+    @media (max-width: 767px) { .faq-section { padding: 64px 20px; } }
+    .faq-list {
+      max-width: 720px;
+      margin: 56px auto 0;
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-item:first-child { border-top: 1px solid var(--border); }
+    .faq-q {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 0;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--text-dark);
+      transition: color 200ms;
+    }
+    .faq-q:hover { color: var(--text-mid); }
+    .faq-q svg {
+      flex-shrink: 0;
+      color: var(--text-light);
+      transition: transform 400ms var(--ease), color 200ms;
+    }
+    .faq-item.open .faq-q svg { transform: rotate(45deg); color: var(--text-dark); }
+    .faq-a {
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 450ms var(--ease);
+    }
+    .faq-a-inner {
+      padding-bottom: 20px;
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--text-mid);
+      line-height: 1.8;
+    }
+    .faq-item.open .faq-a { max-height: 160px; }
+
+    /* ─── FOOTER ─────────────────────────────────────────── */
+    .footer {
+      background: var(--text-dark);
+      color: var(--white);
+      padding: 80px 40px 40px;
+    }
+    @media (max-width: 767px) { .footer { padding: 60px 20px 32px; } }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 48px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    @media (max-width: 1023px) { .footer-top { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 767px) { .footer-top { grid-template-columns: 1fr; gap: 36px; } }
+    .footer-logo {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .footer-logo-sub {
+      font-family: var(--font-serif);
+      font-size: 12px;
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.2em;
+      margin-bottom: 20px;
+    }
+    .footer-tagline {
+      font-size: 13px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.75;
+      max-width: 260px;
+      margin-bottom: 24px;
+    }
+    .footer-socials {
+      display: flex;
+      gap: 12px;
+    }
+    .footer-social {
+      width: 34px; height: 34px;
+      border: 1px solid rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.5);
+      border-radius: 50%;
+      transition: border-color 200ms, color 200ms, transform 200ms;
+    }
+    .footer-social:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+    .footer-col-title {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 24px;
+    }
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .footer-links a {
+      font-size: 13px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.55);
+      transition: color 200ms;
+    }
+    .footer-links a:hover { color: var(--white); }
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 14px;
+    }
+    .footer-contact-item svg { color: var(--gold); flex-shrink: 0; margin-top: 2px; }
+    .footer-hours {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+    .footer-hours-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 6px;
+    }
+    .footer-bottom {
+      padding-top: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-copy {
+      font-size: 11px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.05em;
+    }
+    .footer-copy span { color: var(--gold); }
+
+    /* ─── SCROLL REVEAL ──────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 80ms; }
+    .reveal-delay-2 { transition-delay: 160ms; }
+    .reveal-delay-3 { transition-delay: 240ms; }
+
+    /* ─── FOCUS ──────────────────────────────────────────── */
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#hizmetler" onclick="closeMobileMenu()">Hizmetler</a>
+    <a href="#galeri" onclick="closeMobileMenu()">Galeri</a>
+    <a href="#hakkimizda" onclick="closeMobileMenu()">Hakkımızda</a>
+    <a href="#iletisim" onclick="closeMobileMenu()">İletişim</a>
+    <a href="#randevu" class="m-cta" onclick="closeMobileMenu()">Randevu Al</a>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="mainNav">
+    <div class="nav-inner">
+      <!-- Left -->
+      <div class="nav-left">
+        <a href="#hizmetler">Hizmetler</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#hakkimizda">Hakkımızda</a>
+      </div>
+
+      <!-- Logo -->
+      <a href="#" class="nav-logo">
+        <span class="nav-logo-text">MIYA</span>
+        <span class="nav-logo-sub">Kadıköy · Studio</span>
+      </a>
+
+      <!-- Right -->
+      <div class="nav-right">
+        <div class="nav-text-links" style="display:flex;gap:32px;">
+          <a href="#iletisim">İletişim</a>
+          <a href="#randevu" id="navRandevu">Randevu Al</a>
+        </div>
+        <div class="nav-icons">
+          <!-- Search -->
+          <button class="nav-icon-btn" aria-label="Ara">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+            </svg>
+          </button>
+          <!-- Hamburger -->
+          <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menü">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ─── HERO SLIDER ─────────────────────────────────────── -->
+  <section class="hero" id="hero">
+
+    <!-- BackgroundPaths animation overlay (vanilla port of framer-motion component) -->
+    <div id="bg-paths-overlay" style="
+      position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;
+    ">
+      <svg id="bg-paths-svg-pos" class="bp-svg" viewBox="0 0 696 316" fill="none"
+        style="position:absolute;inset:0;width:100%;height:100%;color:rgba(255,255,255,1);">
+        <title>Background Paths</title>
+      </svg>
+      <svg id="bg-paths-svg-neg" class="bp-svg" viewBox="0 0 696 316" fill="none"
+        style="position:absolute;inset:0;width:100%;height:100%;color:rgba(255,255,255,1);">
+        <title>Background Paths Mirror</title>
+      </svg>
+    </div>
+
+    <div class="slide active" id="slide-0">
+      <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1440&q=85" alt="Güçlü saçlar" loading="eager" />
+      <div class="slide-content">
+        <div class="slide-label">Kadıköy · İstanbul</div>
+        <div class="slide-heading">Güçlü<br>Saçlar</div>
+        <p class="slide-sub">Her kesimde kim olduğunu yansıt. Sıradan güzelliğe hayır.</p>
+        <a href="#randevu" class="slide-cta">
+          Randevu Al
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="slide" id="slide-1">
+      <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1440&q=85" alt="Modern renk tasarımı" loading="lazy" />
+      <div class="slide-content">
+        <div class="slide-label">Renk Tasarımı</div>
+        <div class="slide-heading">Modern<br>Tasarım</div>
+        <p class="slide-sub">Balayage, highlights ve renkli tonlarla yeni bir sen.</p>
+        <a href="#hizmetler" class="slide-cta">
+          Keşfet
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="slide" id="slide-2">
+      <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=1440&q=85" alt="Özel bakım" loading="lazy" />
+      <div class="slide-content">
+        <div class="slide-label">Premium Bakım</div>
+        <div class="slide-heading">Özel<br>Deneyim</div>
+        <p class="slide-sub">Keratin, botoks ve olaplex ile saçına yeniden can.</p>
+        <a href="#hizmetler" class="slide-cta">
+          Hizmetler
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Arrows -->
+    <button class="slider-arrow slider-prev" onclick="prevSlide()" aria-label="Önceki">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+    </button>
+    <button class="slider-arrow slider-next" onclick="nextSlide()" aria-label="Sonraki">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+
+    <!-- Bullets -->
+    <div class="slider-bullets" id="sliderBullets">
+      <div class="bullet active" onclick="goToSlide(0)"></div>
+      <div class="bullet" onclick="goToSlide(1)"></div>
+      <div class="bullet" onclick="goToSlide(2)"></div>
+    </div>
+
+    <!-- Counter -->
+    <div class="slider-counter" id="sliderCounter">01 / 03</div>
+  </section>
+
+  <!-- ─── RESERVATION BANNER ──────────────────────────────── -->
+  <div class="res-banner" id="randevu">
+    <div class="res-banner-text">Kadıköy'ün en seçkin saç atölyesine hoş geldiniz</div>
+    <a href="tel:+905551234567" class="res-banner-cta">Randevu Al</a>
+  </div>
+
+  <!-- ─── BRAND STATEMENT ────────────────────────────────── -->
+  <div class="brand-statement">
+    <div class="bs-label reveal">MIYA Studio</div>
+    <h1 class="bs-heading reveal reveal-delay-1">
+      Zarafetin ve stilin buluştuğu<br>atölye, Moda'da.
+    </h1>
+    <p class="bs-text reveal reveal-delay-2">
+      Moda sahilinin birkaç adım ötesinde, sanatla yaşamın kesiştiği Kadıköy'de; Milano ve Tokyo'dan ilham alan stilistlerimizle her ziyareti unutulmaz kılıyoruz.
+    </p>
+  </div>
+
+  <!-- ─── BRAND LOGOS ────────────────────────────────────── -->
+  <div class="brands-section">
+    <div class="brands-track">
+      <span class="brand-logo-item">WELLA PROFESSIONALS</span>
+      <span class="brand-logo-item">SCHWARZKOPF</span>
+      <span class="brand-logo-item">OLAPLEX</span>
+      <span class="brand-logo-item">KERASTASE</span>
+      <span class="brand-logo-item">LOREAL PROFESSIONNEL</span>
+      <span class="brand-logo-item">BALMAIN HAIR</span>
+      <!-- duplicate for seamless loop -->
+      <span class="brand-logo-item">WELLA PROFESSIONALS</span>
+      <span class="brand-logo-item">SCHWARZKOPF</span>
+      <span class="brand-logo-item">OLAPLEX</span>
+      <span class="brand-logo-item">KERASTASE</span>
+      <span class="brand-logo-item">LOREAL PROFESSIONNEL</span>
+      <span class="brand-logo-item">BALMAIN HAIR</span>
+    </div>
+  </div>
+
+  <!-- ─── SERVICES ───────────────────────────────────────── -->
+  <section class="services-section" id="hizmetler">
+    <div class="section-header reveal">
+      <div class="section-label">Hizmetlerimiz</div>
+      <h2 class="section-heading">Size özel, sizi yansıtan</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=700&q=80" alt="Saç kesimi" loading="lazy" />
+        <div class="service-card-overlay">
+          <div class="service-card-num">01</div>
+          <div class="service-card-name">Saç & Stil</div>
+          <div class="service-card-desc">Yüz şeklin ve yaşam tarzına özel tasarım kesim. 250 TL'den başlayan fiyatlarla.</div>
+          <a href="#randevu" class="service-card-link">
+            Randevu Al
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=700&q=80" alt="Saç boyama" loading="lazy" />
+        <div class="service-card-overlay">
+          <div class="service-card-num">02</div>
+          <div class="service-card-name">Saç Boyama</div>
+          <div class="service-card-desc">Balayage, ombre ve highlights. Wella & Schwarzkopf ile doğal geçişler.</div>
+          <a href="#randevu" class="service-card-link">
+            Randevu Al
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=700&q=80" alt="Güzellik ve bakım" loading="lazy" />
+        <div class="service-card-overlay">
+          <div class="service-card-num">03</div>
+          <div class="service-card-name">Güzellik & Bakım</div>
+          <div class="service-card-desc">Keratin, botoks ve Olaplex tedavileriyle saçına yeniden can.</div>
+          <a href="#randevu" class="service-card-link">
+            Randevu Al
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── DISCOVER CTA ──────────────────────────────────── -->
+  <section class="discover-section">
+    <div class="discover-bg">
+      <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=1440&q=80" alt="MIYA Studio iç mekan" loading="lazy" />
+    </div>
+    <div class="discover-content">
+      <div class="discover-label reveal">Kadıköy'ün En İyi Deneyimi</div>
+      <h2 class="discover-heading reveal reveal-delay-1">
+        Ayrıcalıklı deneyimi<br>keşfedin
+      </h2>
+      <a href="#randevu" class="discover-cta reveal reveal-delay-2">
+        Gelin Paketi & Özel Fırsatlar
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ─── GALLERY ───────────────────────────────────────── -->
+  <section class="gallery-section" id="galeri">
+    <div class="section-header reveal">
+      <div class="section-label">Çalışmalarımız</div>
+      <h2 class="section-heading">Her dönüşüm, bir hikaye</h2>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&q=80" alt="Balayage çalışması" loading="lazy" />
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=600&q=80" alt="Saç kesimi" loading="lazy" />
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&q=80" alt="Saç bakım ürünleri" loading="lazy" />
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=80" alt="Salon atmosferi" loading="lazy" />
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=600&q=80" alt="Saç rengi" loading="lazy" />
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=600&q=80" alt="Modern kesim" loading="lazy" />
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600&q=80" alt="Saç şekillendirme" loading="lazy" />
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=600&q=80" alt="Studio iç mekan" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── HOW IT WORKS ─────────────────────────────────── -->
+  <section class="process-section" id="hakkimizda">
+    <div class="section-header reveal">
+      <div class="section-label" style="color:rgba(255,255,255,0.35);">Nasıl Çalışır</div>
+      <h2 class="section-heading" style="color:var(--white);">Üç adımda mükemmel saç</h2>
+    </div>
+    <div class="process-grid">
+      <div class="process-item reveal">
+        <div class="process-num">01</div>
+        <div class="process-title">Randevu Al</div>
+        <div class="process-desc">Web, WhatsApp veya telefon üzerinden 2 dakikada randevunu oluştur. Sana uygun zamanı biz ayarlayalım.</div>
+      </div>
+      <div class="process-item reveal reveal-delay-1">
+        <div class="process-num">02</div>
+        <div class="process-title">Ücretsiz Konsültasyon</div>
+        <div class="process-desc">Stilistinle saç hedeflerini konuş. Saç sağlığını analiz eder, birlikte en doğru yolu belirleriz.</div>
+      </div>
+      <div class="process-item reveal reveal-delay-2">
+        <div class="process-num">03</div>
+        <div class="process-title">Dönüşümünü Yaşa</div>
+        <div class="process-desc">Aynaya bak ve gülümse. Memnun ayrılmadan bırakmıyoruz — bu bizim sözümüz.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TESTIMONIALS ─────────────────────────────────── -->
+  <section class="testimonials-section">
+    <div class="section-header reveal">
+      <div class="section-label">Müşteri Yorumları</div>
+      <h2 class="section-heading">Onlar ne dedi?</h2>
+    </div>
+    <div class="testimonials-wrap">
+      <div class="t-slide active">
+        <span class="t-quote-mark">"</span>
+        <p class="t-text">İki yıldır her ay MIYA'ya geliyorum. Her seferinde tam olarak ne istediğimi anlıyorlar — hatta bazen ben bile bilmezken. Kadıköy'ün tartışmasız en iyi atölyesi.</p>
+        <img class="t-author-img" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Selin Arslan" loading="lazy" />
+        <div class="t-author-name">Selin Arslan</div>
+        <div class="t-author-role">Grafik Tasarımcı · Moda, Kadıköy</div>
+      </div>
+      <div class="t-slide">
+        <span class="t-quote-mark">"</span>
+        <p class="t-text">Balayage için kaç yere gittim, hep hayal kırıklığı. MIYA'da ilk seferinde mükemmel çıktı. Renk o kadar doğal görünüyor ki kimse boyalı olduğuma inanmıyor.</p>
+        <img class="t-author-img" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Ceyda Yılmaz" loading="lazy" />
+        <div class="t-author-name">Ceyda Yılmaz</div>
+        <div class="t-author-role">Pazarlama Müdürü · Kadıköy</div>
+      </div>
+      <div class="t-slide">
+        <span class="t-quote-mark">"</span>
+        <p class="t-text">Erkek kuaförü olarak beklentilerim farklıydı ama MIYA beni şaşırttı. Hem kesim hem de sohbet harika. Artık başka yere gitmeyi düşünmüyorum bile.</p>
+        <img class="t-author-img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Emre Şahin" loading="lazy" />
+        <div class="t-author-name">Emre Şahin</div>
+        <div class="t-author-role">Yazılımcı · Yeldeğirmeni</div>
+      </div>
+      <div class="t-nav" id="tNav">
+        <div class="t-dot active" onclick="goToTestimonial(0)"></div>
+        <div class="t-dot" onclick="goToTestimonial(1)"></div>
+        <div class="t-dot" onclick="goToTestimonial(2)"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PRICE LIST ────────────────────────────────────── -->
+  <section class="price-section">
+    <div class="section-header reveal">
+      <div class="section-label">Fiyat Listesi</div>
+      <h2 class="section-heading">Şeffaf, adil fiyatlandırma</h2>
+    </div>
+    <div class="price-grid">
+      <div class="reveal">
+        <div class="price-col-title">Saç Kesimi</div>
+        <div class="price-item">
+          <span class="price-name">Bayan Kesimi</span>
+          <div class="price-dots"></div>
+          <span class="price-val">1250 TL</span>
+        </div>
+        <div class="price-item">
+          <span class="price-name">Bayan Kesimi + Fön</span>
+          <div class="price-dots"></div>
+          <span class="price-val">1750 TL</span>
+        </div>
+        <div class="price-item">
+          <span class="price-name">Erkek Kesimi</span>
+          <div class="price-dots"></div>
+          <span class="price-val">1000 TL</span>
+        </div>
+        <div class="price-item">
+          <span class="price-name">Erkek Kesimi + Sakal</span>
+          <div class="price-dots"></div>
+          <span class="price-val">1250 TL</span>
+        </div>
+        <div class="price-item">
+          <span class="price-name">Çocuk Kesimi</span>
+          <div class="price-dots"></div>
+          <span class="price-val">700 TL</span>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <div class="price-col-title">Renk & Bakım</div>
+        <div class="price-item">
+          <span class="price-name">Balayage</span>
+          <div class="price-dots"></div>
+          <span class="price-val">2.800 TL+</span>
+        </div>
+        <div class="price-item">
+          <span class="price-name">Highlights</span>
+          <div class="price-dots"></div>
+          <span class="price-val">850 TL+</span>
+        </div>
+        <div class="price-item">
+          <span class="price-name">Tam Boyama</span>
+          <div class="price-dots"></div>
+          <span class="price-val">1600 TL+</span>
+        </div>
+        <div class="price-item">
+          <span class="price-name">Keratin / Botoks</span>
+          <div class="price-dots"></div>
+          <span class="price-val">2.500 TL+</span>
+        </div>
+        <div class="price-item">
+          <span class="price-name">Gelin Paketi</span>
+          <div class="price-dots"></div>
+          <span class="price-val">7.500 TL</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FAQ ──────────────────────────────────────────── -->
+  <section class="faq-section">
+    <div class="section-header reveal">
+      <div class="section-label">Sıkça Sorulanlar</div>
+      <h2 class="section-heading">Aklındaki sorular</h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Randevu almak zorunlu mu?
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Evet, randevu sistemiyle çalışıyoruz. Hem sizin hem de stilistinizin zamanına saygı için. Online form veya WhatsApp ile kolayca alabilirsiniz.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Hangi ürünleri kullanıyorsunuz?
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Wella Professionals, Schwarzkopf, Olaplex ve Kérastase ile çalışıyoruz. Alerjiniz varsa önceden belirtmeniz yeterli.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          İptal politikanız nedir?
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">24 saat öncesine kadar ücretsiz iptal veya değişiklik yapabilirsiniz. Son dakika iptalleri için randevu ücretinin %50'si alınır.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Nerede bulunuyorsunuz?
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Moda Caddesi No:42, Kadıköy — sahile yürüme mesafesinde. Metro: Kadıköy, Tramvay: Moda durağı.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Renk danışması ücretli mi?
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">İlk danışma tamamen ücretsiz. Stilistinizle saç hedeflerinizi konuşur, saç sağlığınızı değerlendiririz.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ────────────────────────────────────────── -->
+  <footer class="footer" id="iletisim">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">MIYA</div>
+        <div class="footer-logo-sub">Kadıköy · Studio</div>
+        <p class="footer-tagline">Moda'nın kalbinde, saçın için en güzel adres. Cesur, yaratıcı, özgün.</p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social" aria-label="Instagram">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" class="footer-social" aria-label="TikTok">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+          </a>
+          <a href="https://wa.me/905001234567" class="footer-social" aria-label="WhatsApp">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Hizmetler</div>
+        <ul class="footer-links">
+          <li><a href="#hizmetler">Saç Kesimi</a></li>
+          <li><a href="#hizmetler">Balayage & Renk</a></li>
+          <li><a href="#hizmetler">Keratin & Botoks</a></li>
+          <li><a href="#hizmetler">Gelin Paketi</a></li>
+          <li><a href="#hizmetler">Erkek Kesimi</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Menü</div>
+        <ul class="footer-links">
+          <li><a href="#">Ana Sayfa</a></li>
+          <li><a href="#galeri">Galeri</a></li>
+          <li><a href="#hakkimizda">Hakkımızda</a></li>
+          <li><a href="#randevu">Randevu Al</a></li>
+          <li><a href="#iletisim">İletişim</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">İletişim</div>
+        <div class="footer-contact-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Moda Cad. No:42, Kadıköy, İstanbul
+        </div>
+        <div class="footer-contact-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.54 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6 6l1.13-1.14a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +90 555 123 45 67
+        </div>
+        <div class="footer-contact-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          merhaba@miyastudio.com
+        </div>
+        <div class="footer-hours">
+          <div class="footer-hours-row"><span>Pzt – Cmt</span><span>09:00 – 20:00</span></div>
+          <div class="footer-hours-row"><span>Pazar</span><span>Kapalı</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2024 <span>MIYA Studio</span>. Tüm hakları saklıdır.</div>
+      <div class="footer-copy">Kadıköy · Moda Caddesi</div>
+    </div>
+  </footer>
+
+  <script>
+    /* ─── BACKGROUND PATHS ANIMATION ───────────────────────
+       Vanilla JS port of the BackgroundPaths framer-motion component.
+       Uses stroke-dasharray / stroke-dashoffset to replicate:
+         pathLength: 0.3→1, opacity:[0.3,0.6,0.3], pathOffset:[0,1,0]
+    ──────────────────────────────────────────────────────── */
+    (function initBackgroundPaths() {
+      const COUNT    = 36;
+      const NS       = 'http://www.w3.org/2000/svg';
+
+      function buildPaths(svgEl, position) {
+        const paths = [];
+        for (let i = 0; i < COUNT; i++) {
+          const p = position;
+          // Exact path formula from the React component
+          const d = [
+            `M${-380 - i * 5 * p} ${-189 + i * 6}`,
+            `C${-380 - i * 5 * p} ${-189 + i * 6}`,
+            `${-312 - i * 5 * p} ${216 - i * 6}`,
+            `${152 - i * 5 * p} ${343 - i * 6}`,
+            `C${616 - i * 5 * p} ${470 - i * 6}`,
+            `${684 - i * 5 * p} ${875 - i * 6}`,
+            `${684 - i * 5 * p} ${875 - i * 6}`
+          ].join(' ');
+
+          const el = document.createElementNS(NS, 'path');
+          el.setAttribute('d', d);
+          el.setAttribute('stroke', 'currentColor');
+          el.setAttribute('stroke-width', String(0.5 + i * 0.03));
+          el.setAttribute('fill', 'none');
+          svgEl.appendChild(el);
+
+          const duration  = 20000 + Math.random() * 10000; // 20-30s in ms
+          const baseOpMin = 0.1 + i * 0.03;
+          const baseOpMax = Math.min(0.6, baseOpMin * 2);
+          const startTime = performance.now() - Math.random() * duration; // stagger start
+
+          paths.push({ el, duration, baseOpMin, baseOpMax, startTime, totalLength: 0 });
+        }
+        return paths;
+      }
+
+      // Initialise after first paint so getTotalLength() works
+      requestAnimationFrame(() => {
+        const svgPos = document.getElementById('bg-paths-svg-pos');
+        const svgNeg = document.getElementById('bg-paths-svg-neg');
+
+        const pathsPos = buildPaths(svgPos, 1);
+        const pathsNeg = buildPaths(svgNeg, -1);
+        const allPaths = [...pathsPos, ...pathsNeg];
+
+        // Measure lengths
+        allPaths.forEach(p => {
+          try { p.totalLength = p.el.getTotalLength(); } catch(e) { p.totalLength = 1000; }
+          // Init so paths aren't invisible before first frame
+          p.el.style.strokeDasharray  = p.totalLength;
+          p.el.style.strokeDashoffset = p.totalLength * 0.7;
+          p.el.style.opacity = p.baseOpMin;
+        });
+
+        function tick(now) {
+          allPaths.forEach(p => {
+            const elapsed  = (now - p.startTime) % p.duration;
+            const t        = elapsed / p.duration;           // 0 → 1 linear
+
+            // pathLength: 0.3 → 1 → 0.3 (triangle wave)
+            const plRaw = t < 0.5 ? 0.3 + t * 2 * 0.7 : 1 - (t - 0.5) * 2 * 0.7;
+            const pathLen = Math.max(0.01, plRaw);
+
+            // pathOffset: 0 → 1 → 0 (travels along path)
+            const offset = t < 0.5 ? t * 2 : 2 - t * 2;
+
+            const len = p.totalLength;
+            p.el.style.strokeDasharray  = `${pathLen * len} ${len}`;
+            p.el.style.strokeDashoffset = `-${offset * len}`;
+
+            // opacity: 0.3 → 0.6 → 0.3
+            const opT = Math.sin(t * Math.PI);
+            p.el.style.opacity = p.baseOpMin + opT * (p.baseOpMax - p.baseOpMin);
+          });
+          requestAnimationFrame(tick);
+        }
+
+        requestAnimationFrame(tick);
+      });
+    })();
+
+    /* ─── NAV SCROLL ─────────────────────────────────────── */
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    /* ─── MOBILE MENU ────────────────────────────────────── */
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    function toggleMenu() {
+      const open = mobileMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    /* ─── HERO SLIDER ────────────────────────────────────── */
+    const slides      = document.querySelectorAll('.slide');
+    const bullets     = document.querySelectorAll('.bullet');
+    const counter     = document.getElementById('sliderCounter');
+    let currentSlide  = 0;
+    let sliderTimer   = null;
+
+    function updateSlider(n) {
+      slides[currentSlide].classList.remove('active');
+      bullets[currentSlide].classList.remove('active');
+      currentSlide = (n + slides.length) % slides.length;
+      slides[currentSlide].classList.add('active');
+      bullets[currentSlide].classList.add('active');
+      const num = String(currentSlide + 1).padStart(2, '0');
+      counter.textContent = num + ' / 0' + slides.length;
+    }
+    function nextSlide() { updateSlider(currentSlide + 1); resetTimer(); }
+    function prevSlide() { updateSlider(currentSlide - 1); resetTimer(); }
+    function goToSlide(n) { updateSlider(n); resetTimer(); }
+    function resetTimer() {
+      clearInterval(sliderTimer);
+      sliderTimer = setInterval(() => updateSlider(currentSlide + 1), 5500);
+    }
+    sliderTimer = setInterval(() => updateSlider(currentSlide + 1), 5500);
+
+    /* Touch support */
+    let touchStartX = 0;
+    const heroEl = document.getElementById('hero');
+    heroEl.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    heroEl.addEventListener('touchend', e => {
+      const diff = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 50) diff > 0 ? nextSlide() : prevSlide();
+    }, { passive: true });
+
+    /* ─── TESTIMONIALS ───────────────────────────────────── */
+    const tSlides  = document.querySelectorAll('.t-slide');
+    const tDots    = document.querySelectorAll('.t-dot');
+    let currentT   = 0;
+
+    function goToTestimonial(n) {
+      tSlides[currentT].classList.remove('active');
+      tDots[currentT].classList.remove('active');
+      currentT = (n + tSlides.length) % tSlides.length;
+      tSlides[currentT].classList.add('active');
+      tDots[currentT].classList.add('active');
+    }
+    setInterval(() => goToTestimonial(currentT + 1), 6000);
+
+    /* ─── FAQ ────────────────────────────────────────────── */
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    /* ─── SCROLL REVEAL ──────────────────────────────────── */
+    const revealEls = document.querySelectorAll('.reveal');
+    const revObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => revObserver.observe(el));
+  </script>
+
+</body>
+</html>
